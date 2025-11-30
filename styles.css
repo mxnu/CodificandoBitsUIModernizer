@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+/* --- GENERAL --- */
+body.cb-modernized .entry-content {
+    font-family: 'Inter', sans-serif !important;
+    max-width: 1200px !important;
+    margin: 0 auto;
+}
+
+/* Títulos más limpios */
+body.cb-modernized h3.wp-block-heading,
+body.cb-modernized h4.wp-block-heading {
+    margin-top: 50px !important;
+    margin-bottom: 25px !important;
+    font-weight: 800;
+    color: #111827; /* Negro casi puro */
+    position: relative;
+    padding-left: 15px;
+    border-left: 5px solid #0073e5;
+}
+
+/* --- GRID --- */
+.cb-modern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+    background: transparent !important; /* Asegura que no haya fondo gris detrás */
+}
+
+/* --- TARJETAS --- */
+body.cb-modernized p.lesson-item {
+    margin: 0 !important;
+    height: 100%;
+    background: transparent !important; /* Quitar fondo gris del contenedor P */
+}
+
+/* La tarjeta en sí (el enlace) */
+body.cb-modernized p.lesson-item a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff !important; /* Fondo blanco puro */
+    border: 1px solid #e5e7eb; /* Borde gris muy suave */
+    border-radius: 16px;
+    padding: 24px;
+    height: 100%;
+    text-decoration: none !important;
+    
+    /* Transiciones */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: translateY(0);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    
+    position: relative;
+    overflow: hidden; /* Corta el circulo si se sale */
+    isolation: isolate; /* Crea un nuevo contexto de apilamiento */
+}
+
+/* --- TEXTO (El nuevo SPAN que creamos con JS) --- */
+body.cb-modernized .lesson-text {
+    position: relative;
+    z-index: 10; /* Texto siempre arriba */
+    color: #1f2937; /* Gris oscuro muy legible */
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    transition: color 0.3s ease;
+}
+
+/* --- DECORACIÓN (El círculo) --- */
+body.cb-modernized p.lesson-item a::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: #e0f2fe; /* Azul cielo muy clarito */
+    border-radius: 50%;
+    z-index: 1; /* Detrás del texto (que es 10) */
+    opacity: 0.5;
+    transition: transform 0.4s ease, background 0.3s ease;
+}
+
+/* --- HOVER EFECTO (Sin fondo gris) --- */
+body.cb-modernized p.lesson-item a:hover {
+    transform: translateY(-5px); /* Subir un poco */
+    border-color: #3b82f6; /* Borde azul vivo */
+    background: #ffffff !important; /* Mantener blanco */
+    
+    /* Sombra azulada brillante ("Glow") en vez de gris sucia */
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.25), 
+                0 8px 10px -6px rgba(59, 130, 246, 0.1);
+}
+
+/* Color del texto al hacer hover */
+body.cb-modernized p.lesson-item a:hover .lesson-text {
+    color: #0069d9; /* Azul fuerte */
+}
+
+/* Animación del círculo al hacer hover */
+body.cb-modernized p.lesson-item a:hover::before {
+    transform: scale(1.4); /* Crece */
+    background: #dbeafe; /* Se vuelve un pelín más azul */
+    opacity: 0.8;
+}
+
+/* --- FLECHA --- */
+body.cb-modernized p.lesson-item a::after {
+    content: "→";
+    position: relative;
+    z-index: 10; /* Flecha arriba */
+    display: block;
+    margin-top: 20px;
+    font-size: 1.4rem;
+    color: #9ca3af; /* Gris suave */
+    align-self: flex-end;
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+
+body.cb-modernized p.lesson-item a:hover::after {
+    color: #0073e5; /* Azul marca */
+    transform: translateX(6px);
+}
+
+/* --- EXTRA PARA VIDEO --- */
+body.cb-modernized iframe {
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    margin-bottom: 40px;
+}

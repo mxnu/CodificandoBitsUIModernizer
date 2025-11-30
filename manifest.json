@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Codificando Bits - UI Improvements",
+  "version": "0.1",
+  "description": "Moderniza rutas y cursos con animaciones fluidas.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codificandobits.com/rutas/*",
+        "https://codificandobits.com/curso/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"]
+    }
+  ]
+}
